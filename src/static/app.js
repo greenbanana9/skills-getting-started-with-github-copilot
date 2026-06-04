@@ -44,9 +44,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // Handle form submission
   signupForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-
+    
     const email = document.getElementById("email").value;
     const activity = document.getElementById("activity").value;
+
+    // Check if student is already signed up for the activity
+    const activityDetails = activities[activity];
+    if (activityDetails && activityDetails.participants.includes(email)) {
+      messageDiv.textContent = "You are already signed up for this activity.";
+      messageDiv.className = "error";
+      messageDiv.classList.remove("hidden");
+      return;
+    }
 
     try {
       const response = await fetch(
