@@ -25,7 +25,24 @@ document.addEventListener("DOMContentLoaded", () => {
           <p>${details.description}</p>
           <p><strong>Schedule:</strong> ${details.schedule}</p>
           <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
+          <button type="button" class="toggle-participants-button">View participants</button>
+          <div class="participants-section hidden">
+            <p><strong>Participants:</strong></p>
+            <ul class="participants-list">
+              ${details.participants.length > 0
+                ? details.participants.map((participant) => `<li>${participant}</li>`).join("")
+                : `<li>No participants yet</li>`}
+            </ul>
+          </div>
         `;
+
+        const toggleButton = activityCard.querySelector(".toggle-participants-button");
+        const participantsSection = activityCard.querySelector(".participants-section");
+
+        toggleButton.addEventListener("click", () => {
+          const isHidden = participantsSection.classList.toggle("hidden");
+          toggleButton.textContent = isHidden ? "View participants" : "Hide participants";
+        });
 
         activitiesList.appendChild(activityCard);
 
