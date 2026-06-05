@@ -100,13 +100,48 @@ section h3 {
 
 .participants-list {
   margin-top: 8px;
-  padding-left: 20px;
+  padding-left: 0;
   color: #444;
+  list-style: none;
 }
 
 .participants-list li {
-  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
   line-height: 1.4;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+}
+
+.participant-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 85%;
+}
+
+.remove-participant-button {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-radius: 50%;
+  background-color: #ffebee;
+  color: #c62828;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.remove-participant-button:hover {
+  background-color: #ffcdd2;
+  transform: translateY(-1px);
 }
 
 .activity-card p {
